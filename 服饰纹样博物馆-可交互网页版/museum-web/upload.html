@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#12383a">
+  <title>拍照上传｜服饰纹样博物馆</title>
+  <style>
+    :root {
+      --paper: #f3eee4;
+      --ink: #12383a;
+      --red: #b44936;
+      --gold: #d5a746;
+      --muted: #63706d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 80% 0, rgba(255,255,255,.72), transparent 34%),
+        linear-gradient(180deg, #f3eee4, #e7ddcb);
+      font-family: "Times New Roman", "KaiTi", "STKaiti", "SimSun", serif;
+    }
+    header {
+      padding: 24px 20px 16px;
+      text-align: center;
+      border-bottom: 2px solid rgba(18,56,58,.18);
+    }
+    .seal {
+      display: inline-block;
+      padding: 3px 12px;
+      color: var(--paper);
+      background: var(--red);
+      font-size: 16px;
+      letter-spacing: .12em;
+    }
+    h1 { margin: 10px 0 2px; font-size: 28px; }
+    header p { margin: 0; font-style: italic; color: var(--muted); }
+    main { max-width: 560px; margin: 0 auto; padding: 22px 18px 42px; }
+    .panel {
+      padding: 18px;
+      background: rgba(255,255,255,.42);
+      border: 2px solid rgba(18,56,58,.18);
+      box-shadow: 0 12px 30px rgba(45,32,18,.1);
+    }
+    label.field-label {
+      display: block;
+      margin: 0 0 7px;
+      font-size: 18px;
+    }
+    input[type="text"] {
+      width: 100%;
+      height: 50px;
+      padding: 8px 12px;
+      color: var(--ink);
+      background: rgba(255,255,255,.72);
+      border: 2px solid rgba(18,56,58,.26);
+      border-radius: 0;
+      font: inherit;
+      font-size: 19px;
+    }
+    .photo-picker {
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+      padding: 10px 16px;
+      color: var(--paper);
+      background: var(--ink);
+      border: 2px solid var(--ink);
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .photo-picker svg {
+      width: 32px;
+      height: 26px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    #fileInput { display: none; }
+    .preview {
+      min-height: 250px;
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: var(--muted);
+      background: rgba(18,56,58,.06);
+      border: 2px dashed rgba(18,56,58,.28);
+      text-align: center;
+    }
+    .preview img {
+      width: 100%;
+      max-height: 460px;
+      display: block;
+      object-fit: contain;
+      background: #fff;
+    }
+    .submit {
+      width: 100%;
+      min-height: 58px;
+      margin-top: 14px;
+      padding: 10px 16px;
+      color: var(--paper);
+      background: var(--red);
+      border: 2px solid #8d3126;
+      font: inherit;
+      font-size: 21px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .submit[disabled] { opacity: .45; cursor: not-allowed; }
+    .status {
+      min-height: 28px;
+      margin-top: 12px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.4;
+    }
+    .success {
+      margin-top: 14px;
+      padding: 14px 16px;
+      color: var(--paper);
+      background: var(--ink);
+      text-align: center;
+    }
+    .success[hidden] { display: none; }
+    .hint {
+      margin: 15px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    button.again {
+      width: 100%;
+      min-height: 52px;
+      margin-top: 12px;
+      color: var(--ink);
+      background: transparent;
+      border: 2px solid var(--ink);
+      font: inherit;
+      font-size: 19px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="seal">创作工坊</span>
+    <h1>上传你的纹样设计</h1>
+    <p>Carica il tuo design di motivi</p>
+  </header>
+  <main>
+    <section class="panel">
+      <label class="field-label" for="name">姓名（可不填） / Nome</label>
+      <input id="name" type="text" maxlength="20" placeholder="例如：李明" autocomplete="name">
+
+      <label class="photo-picker" for="fileInput">
+        <svg viewBox="0 0 64 48" aria-hidden="true"><path d="M8 14h12l4-7h16l4 7h12v27H8Z"/><circle cx="32" cy="27" r="9"/></svg>
+        <span>拍照 / 选择作品照片</span>
+      </label>
+      <input id="fileInput" type="file" accept="image/*" capture="environment">
+
+      <div id="preview" class="preview">照片会显示在这里</div>
+      <button id="submitButton" class="submit" type="button" disabled>上传到作品墙</button>
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+      <div id="success" class="success" hidden>
+        <b>上传成功！</b>
+        <div>作品已经出现在教室作品墙上。</div>
+      </div>
+      <button id="againButton" class="again" type="button" hidden>再上传一张</button>
+      <p id="hint" class="hint">请使用教师屏幕“手机上传”里显示的课堂地址打开本页，并确保手机与教师电脑连接同一个 Wi-Fi。</p>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+      const fileInput = document.getElementById("fileInput");
+      const preview = document.getElementById("preview");
+      const submitButton = document.getElementById("submitButton");
+      const statusEl = document.getElementById("status");
+      const successEl = document.getElementById("success");
+      const againButton = document.getElementById("againButton");
+      const nameInput = document.getElementById("name");
+      const hintEl = document.getElementById("hint");
+      let optimizedImage = "";
+      let selectedFileName = "";
+
+      if (!/^https?:$/.test(location.protocol)) {
+        hintEl.textContent = "当前不是课堂联机地址。请使用教师屏幕“手机上传”里显示的地址打开本页。";
+        submitButton.disabled = true;
+      }
+
+      async function optimizeImage(file, maxSize = 1200, quality = 0.84) {
+        let source;
+        let width;
+        let height;
+        try {
+          source = await createImageBitmap(file, { imageOrientation: "from-image" });
+          width = source.width;
+          height = source.height;
+        } catch (_) {
+          source = await new Promise((resolve, reject) => {
+            const img = new Image();
+            const url = URL.createObjectURL(file);
+            img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+            img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("无法读取图片")); };
+            img.src = url;
+          });
+          width = source.naturalWidth || source.width;
+          height = source.naturalHeight || source.height;
+        }
+        const scale = Math.min(1, maxSize / Math.max(width, height));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(width * scale));
+        canvas.height = Math.max(1, Math.round(height * scale));
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#f3eee4";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(source, 0, 0, canvas.width, canvas.height);
+        if (source.close) source.close();
+        return canvas.toDataURL("image/jpeg", quality);
+      }
+
+      fileInput.addEventListener("change", async () => {
+        const file = fileInput.files && fileInput.files[0];
+        if (!file) return;
+        if (!file.type.startsWith("image/")) {
+          statusEl.textContent = "请选择照片文件。";
+          return;
+        }
+        selectedFileName = file.name || "作品";
+        successEl.hidden = true;
+        againButton.hidden = true;
+        statusEl.textContent = "正在处理照片…";
+        submitButton.disabled = true;
+        try {
+          optimizedImage = await optimizeImage(file);
+          preview.replaceChildren();
+          const img = document.createElement("img");
+          img.src = optimizedImage;
+          img.alt = "作品预览";
+          preview.appendChild(img);
+          statusEl.textContent = "照片已准备好，可以上传。";
+          submitButton.disabled = false;
+        } catch (_) {
+          statusEl.textContent = "无法读取这张照片，请换一张试试。";
+        }
+      });
+
+      submitButton.addEventListener("click", async () => {
+        if (!optimizedImage) return;
+        submitButton.disabled = true;
+        statusEl.textContent = "正在上传…";
+        const item = {
+          id: `w_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`,
+          name: nameInput.value.trim().slice(0, 20) || "同学",
+          img: optimizedImage,
+          ts: Date.now()
+        };
+        try {
+          const response = await fetch("/api/upload", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(item)
+          });
+          if (!response.ok) throw new Error("upload failed");
+          statusEl.textContent = "";
+          successEl.hidden = false;
+          submitButton.hidden = true;
+          againButton.hidden = false;
+          successEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        } catch (_) {
+          statusEl.textContent = "上传失败，请确认手机还连接着课堂 Wi-Fi，然后重试。";
+          submitButton.disabled = false;
+        }
+      });
+
+      againButton.addEventListener("click", () => {
+        optimizedImage = "";
+        selectedFileName = "";
+        fileInput.value = "";
+        preview.textContent = "照片会显示在这里";
+        successEl.hidden = true;
+        againButton.hidden = true;
+        submitButton.hidden = false;
+        submitButton.disabled = true;
+        statusEl.textContent = "";
+        fileInput.click();
+      });
+    })();
+  </script>
+</body>
+</html>

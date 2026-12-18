@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f292b">
+  <title>服饰纹样博物馆｜Museo dei motivi dell’abbigliamento</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <main id="stage" class="stage" data-current-slide="1">
+
+      <!-- 01 封面 -->
+      <section class="slide slide-cover-full" data-slide="1" aria-label="服饰纹样博物馆封面">
+        <button class="cover-full-button" type="button" data-go="2" aria-label="开始参观服饰纹样博物馆">
+          <img src="assets/new_cover.jpg" alt="服饰纹样博物馆展厅内景" draggable="false">
+          <span class="cover-identity">
+            <b>服饰纹样博物馆</b>
+            <small>Museo dei motivi dell’abbigliamento</small>
+          </span>
+          <span class="cover-enter-icon" aria-hidden="true"><i></i></span>
+        </button>
+      </section>
+
+      <!-- 02 前言视频 -->
+      <section class="slide slide-video" data-slide="2" aria-label="前言视频">
+        <header class="slide-kicker dark-kicker">
+          <span class="section-index">02</span>
+          <h2 class="title">前言 <small>Prefazione</small></h2>
+        </header>
+        <div class="video-shell">
+          <video id="introVideo" preload="metadata" poster="assets/new_cover.jpg" playsinline>
+            <source src="assets/foreword.mp4?v=subtitled-1" type="video/mp4">
+          </video>
+          <button id="videoPlay" class="video-play" type="button" aria-label="播放视频">
+            <span class="play-triangle"></span>
+          </button>
+          <div class="video-controls">
+            <button type="button" id="videoToggle" aria-label="播放或暂停">暂停</button>
+            <button type="button" id="videoReplay" aria-label="重新播放">重播</button>
+            <button type="button" id="videoMute" aria-label="静音">静音</button>
+          </div>
+        </div>
+        <button class="ink-button video-skip" type="button" data-go="3">跳过视频 <span>Salta</span> →</button>
+        <div id="videoFallback" class="video-fallback" hidden>
+          <b>视频暂时无法播放</b>
+          <span>Il video non è disponibile.</span>
+        </div>
+      </section>
+
+      <!-- 03 导览 -->
+      <section class="slide slide-guide" data-slide="3" aria-label="导览">
+        <div class="guide-scene">
+          <div class="guide-glow"></div>
+          <svg class="guide-ornament ornament-a" viewBox="0 0 320 150" aria-hidden="true">
+            <path d="M24 112c20-27 52-31 73-8 12-38 57-52 84-22 30-26 74-11 80 23 28-2 42 25 29 42H50c-26 0-39-19-26-35Z"/>
+            <path d="M82 104c23-31 58-31 83-6 27-15 53-5 66 16M147 96c-6-24 4-44 24-58"/>
+          </svg>
+          <svg class="guide-ornament ornament-b" viewBox="0 0 350 170" aria-hidden="true">
+            <path d="M22 142c62-34 94-3 135-45 31-32 78-56 122-29 32 20 40 54 23 88M47 126c40-21 72-13 103-39 37-31 90-44 132-16M118 109c-11-28 1-56 25-74M181 85c39-10 70-29 96-59"/>
+            <circle cx="62" cy="116" r="12"/><circle cx="126" cy="73" r="15"/><circle cx="219" cy="73" r="17"/>
+          </svg>
+          <svg class="guide-s-path" viewBox="0 0 1600 740" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="guideGradient" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#b69a62" stop-opacity=".2"/>
+                <stop offset=".5" stop-color="#d5a746" stop-opacity=".8"/>
+                <stop offset="1" stop-color="#315f5c" stop-opacity=".28"/>
+              </linearGradient>
+              <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="5" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <path class="s-glow" d="M-30 115 C240 35 360 220 610 205 C880 188 965 50 1265 130 C1510 194 1460 450 1170 470 C870 492 760 360 480 445 C220 525 230 700 530 700 C850 700 1000 598 1340 635"/>
+            <path class="s-line" d="M-30 115 C240 35 360 220 610 205 C880 188 965 50 1265 130 C1510 194 1460 450 1170 470 C870 492 760 360 480 445 C220 525 230 700 530 700 C850 700 1000 598 1340 635"/>
+          </svg>
+          <header class="guide-head">
+            <span class="seal-mark">导览</span>
+            <h2 class="title">走进纹样博物馆</h2>
+            <p>Entriamo nel museo dei motivi</p>
+          </header>
+          <div class="guide-portals">
+            <button class="guide-portal portal-emperor" type="button" data-guide="emperor" data-go="4">
+              <span class="portal-visual">
+                <img src="assets/new_entrance_emperor.jpg" alt="帝王展厅入口">
+              </span>
+              <span class="portal-copy">
+                <strong>帝王</strong>
+                <em>Imperatore</em>
+              </span>
+            </button>
+            <button class="guide-portal portal-official" type="button" data-guide="official" data-go="6">
+              <span class="portal-visual">
+                <img src="assets/new_entrance_official.jpg" alt="官员展厅入口">
+              </span>
+              <span class="portal-copy">
+                <strong>官员</strong>
+                <em>Funzionari</em>
+              </span>
+            </button>
+            <button class="guide-portal portal-folk" type="button" data-guide="folk" data-go="8">
+              <span class="portal-visual">
+                <img src="assets/new_entrance_folk.jpg" alt="民间展厅入口">
+              </span>
+              <span class="portal-copy">
+                <strong>民间</strong>
+                <em>Popolo</em>
+              </span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 帝王厅 -->
+      <section class="slide slide-lens slide-emperor" data-slide="4" aria-label="帝王厅">
+        <header class="hall-title">
+          <span class="seal-mark">一号展厅</span>
+          <h2 class="title">帝王 <small>Imperatore</small></h2>
+        </header>
+        <div class="showcase-layout single-showcase">
+          <figure class="exhibit-frame showcase-single">
+            <div class="showcase-image">
+              <img src="assets/new_emperor_robe.jpg" alt="清乾隆龙袍展柜" draggable="false">
+              <button class="magnifier-trigger" type="button" data-zoom-src="assets/new_emperor_robe.jpg" aria-label="放大观察">
+                <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="27" cy="27" r="16"/><path d="m39 39 14 14"/></svg>
+              </button>
+              <button class="knowledge-trigger" type="button" data-knowledge-open="emperor" aria-label="知识卡片">
+                <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 14c8-3 15-2 22 2 7-4 14-5 22-2v35c-8-3-15-2-22 2-7-4-14-5-22-2V14Z"/><path d="M32 16v35"/></svg>
+              </button>
+            </div>
+            <figcaption>
+              <b>清乾隆·明黄色龙袍</b>
+              <small>Qīng Qiánlóng · míng huángsè lóngpáo</small>
+              <em>Veste imperiale gialla · Qianlong (Qing)</em>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 05 更多 -->
+      <section class="slide slide-more" data-slide="5" aria-label="更多龙纹">
+        <header class="hall-title">
+          <span class="seal-mark">更多</span>
+          <h2 class="title">龙纹 <small>Altri motivi del drago</small></h2>
+        </header>
+        <div class="more-gallery">
+          <article class="artifact-card">
+            <img src="assets/new_ming_robe.jpg" alt="明万历皇帝礼服">
+            <div class="artifact-copy">
+              <h3 class="title">明·万历皇帝礼服</h3>
+              <div class="pinyin">Míng · Wànlì huángdì lǐfú</div>
+              <p>Abito cerimoniale dell’imperatore Wanli (Ming)</p>
+            </div>
+          </article>
+          <article class="artifact-card">
+            <img src="assets/new_dragon_patterns.jpg" alt="团龙纹样">
+            <div class="artifact-copy">
+              <h3 class="title">团龙纹样</h3>
+              <div class="pinyin">Tuán lóng wényàng</div>
+              <p>Motivi del drago circolare</p>
+            </div>
+          </article>
+          <article class="artifact-card artifact-tv">
+            <img src="assets/tv_dragon.jpg" alt="影视作品中的龙纹">
+            <div class="artifact-copy">
+              <h3 class="title">影视中的龙纹</h3>
+              <div class="pinyin">Yǐngshì zhōng de lóngwén</div>
+              <p>Motivo del drago in un’opera televisiva</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 06 官员厅 -->
+      <section class="slide slide-lens slide-official" data-slide="6" aria-label="官员厅">
+        <header class="hall-title">
+          <span class="seal-mark">二号展厅</span>
+          <h2 class="title">官员 <small>Funzionari</small></h2>
+        </header>
+        <div class="showcase-layout pair-showcase">
+          <figure class="exhibit-frame showcase-pair">
+            <div class="showcase-image">
+              <img src="assets/new_civil_robe.jpg" alt="文官服展柜" draggable="false">
+              <button class="magnifier-trigger" type="button" data-zoom-src="assets/new_civil_robe.jpg" aria-label="放大观察文官服">
+                <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="27" cy="27" r="16"/><path d="m39 39 14 14"/></svg>
+              </button>
+              <button class="knowledge-trigger" type="button" data-knowledge-open="official" aria-label="知识卡片">
+                <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 14c8-3 15-2 22 2 7-4 14-5 22-2v35c-8-3-15-2-22 2-7-4-14-5-22-2V14Z"/><path d="M32 16v35"/></svg>
+              </button>
+            </div>
+            <figcaption>
+              <b>文官服</b>
+              <small>Wénguānfú</small>
+              <em>Abito di funzionario civile</em>
+            </figcaption>
+          </figure>
+          <figure class="exhibit-frame showcase-pair">
+            <div class="showcase-image">
+              <img src="assets/new_military_robe.jpg" alt="武官服展柜" draggable="false">
+              <button class="magnifier-trigger" type="button" data-zoom-src="assets/new_military_robe.jpg" aria-label="放大观察武官服">
+                <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="27" cy="27" r="16"/><path d="m39 39 14 14"/></svg>
+              </button>
+            </div>
+            <figcaption>
+              <b>武官服</b>
+              <small>Wǔguānfú</small>
+              <em>Abito di funzionario militare</em>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 07 文禽武兽 -->
+      <section class="slide slide-animals" data-slide="7" aria-label="文禽武兽">
+        <header class="hall-title">
+          <span class="seal-mark">三号展厅 · 文官与武官</span>
+          <h2 class="title">动物补子 <small>Animali sui distintivi di rango</small></h2>
+        </header>
+        <div id="animalGuessStage" class="animal-guess-stage"></div>
+        <div id="animalSortStage" class="animal-sort-stage" hidden>
+          <div class="sort-zones">
+            <section class="drop-zone" data-zone="civil">
+              <h3 class="title">文官 <small>Wénguān · Funzionari civili</small></h3>
+              <div class="zone-items"></div>
+            </section>
+            <section class="drop-zone" data-zone="military">
+              <h3 class="title">武官 <small>Wǔguān · Funzionari militari</small></h3>
+              <div class="zone-items"></div>
+            </section>
+          </div>
+          <div id="animalTray" class="animal-tray"></div>
+        </div>
+        <div id="animalSummary" class="animal-summary" hidden>
+          <span class="summary-seal">完成</span>
+          <h2 class="title">文禽武兽</h2>
+          <div class="pinyin">Wén qín wǔ shòu</div>
+          <p>Uccelli per i funzionari civili, belve per i funzionari militari.</p>
+        </div>
+      </section>
+
+      <!-- 08 民间服饰 -->
+      <section class="slide slide-lens slide-folk" data-slide="8" aria-label="民间服饰展厅">
+        <header class="hall-title">
+          <span class="seal-mark">民间展厅</span>
+          <h2 class="title">民间服饰 <small>Abiti popolari</small></h2>
+        </header>
+        <div class="showcase-layout pair-showcase folk-showcase">
+          <figure class="exhibit-frame showcase-pair showcase-cloud">
+            <div class="showcase-image">
+              <img src="assets/new_folk_cloud.jpg" alt="祥云纹民间服饰展柜" draggable="false">
+              <button class="magnifier-trigger" type="button" data-zoom-src="assets/new_folk_cloud.jpg" aria-label="放大观察祥云纹民间服饰">
+                <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="27" cy="27" r="16"/><path d="m39 39 14 14"/></svg>
+              </button>
+              <button class="knowledge-trigger" type="button" data-knowledge-open="folk" aria-label="知识卡片">
+                <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 14c8-3 15-2 22 2 7-4 14-5 22-2v35c-8-3-15-2-22 2-7-4-14-5-22-2V14Z"/><path d="M32 16v35"/></svg>
+              </button>
+            </div>
+            <figcaption>
+              <b>祥云纹民间服饰</b>
+              <small>Xiángyún wén mínjiān fúshì</small>
+              <em>Abito popolare con nuvole auspiciose</em>
+            </figcaption>
+          </figure>
+          <figure class="exhibit-frame showcase-pair showcase-branch">
+            <div class="showcase-image">
+              <img src="assets/new_folk_branch.jpg" alt="明缠枝纹女装展柜" draggable="false">
+              <button class="magnifier-trigger" type="button" data-zoom-src="assets/new_folk_branch.jpg" aria-label="放大观察明缠枝纹女装">
+                <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="27" cy="27" r="16"/><path d="m39 39 14 14"/></svg>
+              </button>
+            </div>
+            <figcaption>
+              <b>明·缠枝纹女装</b>
+              <small>Míng · chánzhī wén nǚzhuāng</small>
+              <em>Abito femminile Ming con tralci intrecciati</em>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 09 云纹和缠枝纹 -->
+      <section class="slide slide-motif-wall" data-slide="9" aria-label="云纹和缠枝纹">
+        <div class="motif-museum-panel">
+          <header class="hall-title panel-title">
+            <span class="seal-mark">民间纹样</span>
+            <h2 class="title">云纹和缠枝纹</h2>
+            <p>Nuvole auspicose e tralci intrecciati</p>
+          </header>
+          <div class="motif-rows">
+            <div class="motif-row cloud-row">
+              <button class="motif-tile" type="button" data-motif-name="云纹一" data-pinyin="Yúnwén yī" data-it="Motivo di nuvole 1"><img src="assets/cloud1.jpg" alt="云纹一"><span><b>云纹一</b><small>Yúnwén yī</small><em>Motivo di nuvole 1</em></span></button>
+              <button class="motif-tile" type="button" data-motif-name="云纹二" data-pinyin="Yúnwén èr" data-it="Motivo di nuvole 2"><img src="assets/cloud2.jpg" alt="云纹二"><span><b>云纹二</b><small>Yúnwén èr</small><em>Motivo di nuvole 2</em></span></button>
+              <button class="motif-tile" type="button" data-motif-name="云纹三" data-pinyin="Yúnwén sān" data-it="Motivo di nuvole 3"><img src="assets/cloud3.jpg" alt="云纹三"><span><b>云纹三</b><small>Yúnwén sān</small><em>Motivo di nuvole 3</em></span></button>
+            </div>
+            <div class="motif-row branch-row">
+              <button class="motif-tile" type="button" data-motif-name="缠枝莲纹" data-pinyin="Chánzhī liánwén" data-it="Tralci intrecciati con loto"><img src="assets/lotus_branch.jpg" alt="缠枝莲纹"><span><b>缠枝莲纹</b><small>Chánzhī liánwén</small><em>Tralci con loto</em></span></button>
+              <button class="motif-tile" type="button" data-motif-name="缠枝宝相纹" data-pinyin="Chánzhī bǎoxiàng wén" data-it="Tralci con fiore baoxiang"><img src="assets/branch_baoxiang.jpg" alt="缠枝宝相纹"><span><b>缠枝宝相纹</b><small>Chánzhī bǎoxiàng wén</small><em>Tralci con fiore baoxiang</em></span></button>
+              <button class="motif-tile" type="button" data-motif-name="缠枝牡丹纹" data-pinyin="Chánzhī mǔdān wén" data-it="Tralci con peonia"><img src="assets/branch_peony.jpg" alt="缠枝牡丹纹"><span><b>缠枝牡丹纹</b><small>Chánzhī mǔdān wén</small><em>Tralci con peonia</em></span></button>
+              <button class="motif-tile" type="button" data-motif-name="缠枝菊纹" data-pinyin="Chánzhī jú wén" data-it="Tralci con crisantemo"><img src="assets/branch_chrysanthemum.jpg" alt="缠枝菊纹"><span><b>缠枝菊纹</b><small>Chánzhī jú wén</small><em>Tralci con crisantemo</em></span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10 当代演变 -->
+      <section class="slide slide-contemporary" data-slide="10" aria-label="当代演变">
+        <header class="slide-kicker">
+          <span class="section-index">10</span>
+          <h2 class="title">从博物馆到生活 <small>Dal museo alla vita</small></h2>
+        </header>
+        <div class="contemporary-layout">
+          <aside id="contemporaryHistory" class="history-rail" aria-label="已经参观的当代作品"></aside>
+          <div class="current-work-frame">
+            <div class="work-image-wrap">
+              <img id="contemporaryImage" src="assets/modern_selah.jpg" alt="当代设计中的缠枝纹" draggable="false">
+              <button class="zoom-chip" id="contemporaryZoom" type="button" aria-label="放大看纹样">放大看纹样</button>
+            </div>
+            <div class="contemporary-progress"><span id="contemporaryStep">1 / 4</span></div>
+          </div>
+          <aside class="contemporary-info">
+            <div class="contemporary-brand" id="contemporaryBrand">SELAH YANG</div>
+            <div class="contemporary-kind" id="contemporaryKind">当代服饰 · Abbigliamento contemporaneo</div>
+            <div class="contemporary-question">这是什么纹样？</div>
+            <div class="contemporary-italian">Che motivo è?</div>
+            <button class="ink-button" id="contemporaryReveal" type="button">揭晓纹样 <span>Svela</span></button>
+            <div class="contemporary-answer" id="contemporaryAnswer" hidden>
+              <b id="contemporaryAnswerName">缠枝纹</b>
+              <div class="pinyin" id="contemporaryAnswerPinyin">Chánzhī wén</div>
+              <small id="contemporaryAnswerItalian">Motivo dei tralci intrecciati</small>
+            </div>
+            <button class="outline-button" id="contemporaryNext" type="button">下一件 →</button>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 11 抽卡游戏 -->
+      <section class="slide slide-cards" data-slide="11" aria-label="抽一张纹样卡">
+        <header class="slide-kicker centered cards-kicker">
+          <span class="section-index">11</span>
+          <h2 class="title">抽一张纹样卡</h2>
+          <p>Pesca una carta</p>
+        </header>
+        <div id="cardDeck" class="card-deck"></div>
+        <button class="outline-button cards-reset" id="reshuffleCards" type="button" hidden>再抽一轮 ↺</button>
+      </section>
+
+      <!-- 12 送纹样回家 -->
+      <section class="slide slide-send-home" data-slide="12" aria-label="送纹样回家">
+        <div class="send-home-scene">
+          <svg class="send-s-path" viewBox="0 0 1600 680" preserveAspectRatio="none" aria-hidden="true">
+            <path class="s-glow" d="M-20 120C240 30 410 210 680 170 930 132 1010 42 1290 112 1520 168 1460 395 1190 420 895 447 750 325 470 415 225 492 260 660 580 655 860 650 1030 565 1350 610"/>
+            <path class="s-line" d="M-20 120C240 30 410 210 680 170 930 132 1010 42 1290 112 1520 168 1460 395 1190 420 895 447 750 325 470 415 225 492 260 660 580 655 860 650 1030 565 1350 610"/>
+          </svg>
+          <header class="send-head">
+            <span class="seal-mark">09</span>
+            <h2 class="title">送纹样回家</h2>
+            <div class="pinyin">Sòng wényàng huíjiā</div>
+            <p>请将你手上的纹样贴在黑板的正确位置上</p>
+            <div class="prompt-pinyin">Qǐng jiāng nǐ shǒu shàng de wényàng tiē zài hēibǎn shàng de zhèngquè wèizhi shàng.</div>
+            <em>Incollate i motivi che avete in mano nella posizione corretta alla lavagna.</em>
+          </header>
+          <div class="send-portals">
+            <button class="send-portal send-emperor" type="button" data-send="emperor">
+              <span class="send-thumb"><img src="assets/new_emperor_robe.jpg" alt=""></span>
+              <span class="send-copy">
+                <b class="title">帝王</b><em>Dìwáng · Imperatore</em>
+                <span class="send-answer">
+                  <strong>团龙纹 · 胸前、两肩</strong>
+                  <small>Tuán lóng wén · xiōngqián, liǎng jiān</small>
+                  <em>Drago circolare · petto e spalle</em>
+                </span>
+              </span>
+            </button>
+            <button class="send-portal send-official" type="button" data-send="official">
+              <span class="send-thumb"><img src="assets/new_civil_robe.jpg" alt=""></span>
+              <span class="send-copy">
+                <b class="title">官员</b><em>Guānyuán · Funzionari</em>
+                <span class="send-answer">
+                  <strong>仙鹤纹 · 文官；麒麟纹 · 武官</strong>
+                  <small>Xiānhè wén · wénguān; qílín wén · wǔguān</small>
+                  <em>Gru · funzionari civili; Qilin · funzionari militari</em>
+                </span>
+              </span>
+            </button>
+            <button class="send-portal send-folk" type="button" data-send="folk">
+              <span class="send-thumb"><img src="assets/new_folk_cloud.jpg" alt=""></span>
+              <span class="send-copy">
+                <b class="title">民间</b><em>Mínjiān · Popolo</em>
+                <span class="send-answer">
+                  <strong>祥云纹 · 缠枝纹</strong>
+                  <small>Xiángyún wén · chánzhī wén</small>
+                  <em>Nuvole auspiciose · tralci intrecciati</em>
+                </span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 13 纹样设计 -->
+      <section class="slide slide-design" data-slide="13" aria-label="纹样设计">
+        <div class="design-layout">
+          <section class="design-studio">
+            <header class="design-head">
+              <span class="seal-mark">创作工坊</span>
+              <div>
+                <h2 class="title">纹样设计</h2>
+                <p>Il mio design di motivi</p>
+                <strong>为谁设计？寓意什么？ <small>Per chi? Che auspicio?</small></strong>
+              </div>
+            </header>
+
+            <div class="moodboard" aria-label="纹样素材参考">
+              <button class="mood-swatch swatch-dragon" type="button" data-zoom="assets/new_dragon_patterns.jpg"><img src="assets/new_dragon_patterns.jpg" alt="团龙纹"><span>团龙</span></button>
+              <button class="mood-swatch swatch-crane" type="button" data-zoom="assets/crane_badge.jpg"><img src="assets/crane_badge.jpg" alt="仙鹤纹"><span>仙鹤</span></button>
+              <button class="mood-swatch swatch-qilin" type="button" data-zoom="assets/qilin_detail1.jpg"><img src="assets/qilin_detail1.jpg" alt="麒麟纹"><span>麒麟</span></button>
+              <button class="mood-swatch swatch-cloud" type="button" data-zoom="assets/cloud1.jpg"><img src="assets/cloud1.jpg" alt="祥云纹"><span>祥云</span></button>
+              <button class="mood-swatch swatch-branch" type="button" data-zoom="assets/lotus_branch.jpg"><img src="assets/lotus_branch.jpg" alt="缠枝纹"><span>缠枝</span></button>
+              <span class="studio-pin pin-a" aria-hidden="true"></span>
+              <span class="studio-pin pin-b" aria-hidden="true"></span>
+              <span class="studio-tape" aria-hidden="true"></span>
+            </div>
+
+            <ol class="design-tasks">
+              <li><b>1</b><span>选一件：T恤 / 连衣裙 / 包包</span></li>
+              <li><b>2</b><span>选纹样：今天学的五种，也可以自己画</span></li>
+              <li><b>3</b><span>给谁 + 什么祝福</span></li>
+            </ol>
+
+            <div class="design-support">
+              <div class="sentence-frame">
+                <span>我给</span><i>______</i><span>设计了一件</span><i>______</i><span>。</span>
+                <span>我用了</span><i>______</i><span>纹，想祝</span><i>______</i><span>。</span>
+              </div>
+              <button type="button" class="text-link-button" id="openExamples">看例句 <span>Esempi</span></button>
+            </div>
+          </section>
+
+          <section class="live-wall" aria-label="今日作品墙">
+            <header class="wall-head">
+              <div>
+                <h2 class="title">今日作品墙</h2>
+                <p>La nostra mostra</p>
+              </div>
+              <span id="liveStatus" class="live-pill">本地实时</span>
+            </header>
+            <div class="upload-toolbar">
+              <input id="studentName" type="text" maxlength="20" placeholder="姓名（选填）" aria-label="学生姓名">
+              <label class="upload-button camera-button" for="cameraInput">
+                <svg viewBox="0 0 64 48" aria-hidden="true"><path d="M8 14h12l4-7h16l4 7h12v27H8Z"/><circle cx="32" cy="27" r="9"/></svg>
+                <span>拍照上传</span>
+              </label>
+              <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden>
+              <label class="upload-button gallery-button" for="galleryInput">
+                <svg viewBox="0 0 64 48" aria-hidden="true"><rect x="7" y="7" width="50" height="34" rx="3"/><path d="m12 35 12-13 9 9 7-7 12 11"/></svg>
+                <span>选择照片</span>
+              </label>
+              <input id="galleryInput" type="file" accept="image/*" multiple hidden>
+            </div>
+            <div id="workGallery" class="work-gallery" aria-live="polite"></div>
+            <footer class="wall-footer">
+              <span id="workCount">0 件作品</span>
+              <button type="button" class="wall-link" id="openAllWorks">查看全部</button>
+              <button type="button" class="wall-link" id="openPhoneUpload">手机上传</button>
+            </footer>
+          </section>
+        </div>
+      </section>
+
+      <!-- 14 课后作业 -->
+      <section class="slide slide-homework" data-slide="14" aria-label="课后作业">
+        <header class="homework-head">
+          <span class="seal-mark">课后任务</span>
+          <h2 class="title">课后作业</h2>
+          <p>Compiti per casa</p>
+        </header>
+        <div class="homework-cards">
+          <button class="homework-card homework-a" type="button">
+            <span class="homework-letter">A</span>
+            <span class="homework-main">
+              <strong>比一比</strong>
+              <b>收集自己国家的一件传统服饰，和中国服饰比一比：纹样怎样表示身份、表达祝福？</b>
+              <small>Raccogli un abito tradizionale del tuo Paese e confrontalo con gli abiti cinesi: come esprimono identità e auguri?</small>
+            </span>
+          </button>
+          <button class="homework-card homework-b" type="button">
+            <span class="homework-letter">B</span>
+            <span class="homework-main">
+              <strong>查一查</strong>
+              <b>选一个今天没讲的纹样，看看给谁用、寓意什么，下节课用1–2句汉语介绍。</b>
+              <small>Scegli un motivo non studiato oggi: a chi era destinato? Che cosa augura? Presentalo in 1–2 frasi in cinese.</small>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 15 致谢 -->
+      <section class="slide slide-thanks" data-slide="15" aria-label="致谢">
+        <div class="thanks-room">
+          <header class="thanks-head">
+            <span class="seal-mark">服饰纹样博物馆</span>
+            <h2 class="title">谢谢</h2>
+            <p>Grazie</p>
+          </header>
+          <div class="group-title">
+            <b>第四组</b>
+            <span>Gruppo 4 · Progetto “Museo dei motivi dell’abbigliamento”</span>
+          </div>
+          <div class="member-grid">
+            <span>孙钰</span><span>辛易洋</span><span>黄玉蕾</span><span>郭宇欣</span>
+            <span>彭瑞琪</span><span>汪佳卉</span><span>侯婵娟</span><span>孙畅</span>
+          </div>
+          <div class="thanks-mark" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+      </section>
+
+      <!-- 全局导航 -->
+      <nav class="global-hud" aria-label="页面导航">
+        <button id="homeButton" class="hud-round" type="button" aria-label="返回导览" title="返回导览">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M11 31 32 13l21 18v22H40V39H24v14H11Z"/><path d="M28 53V39h8v14"/></svg>
+        </button>
+        <button id="fullscreenButton" class="hud-round fullscreen-button" type="button" aria-label="全屏" title="全屏">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 25V12h13M39 12h13v13M52 39v13H39M25 52H12V39"/></svg>
+        </button>
+        <div class="hud-bottom">
+          <button id="prevButton" class="hud-round nav-arrow" type="button" aria-label="上一页" title="上一页">‹</button>
+          <div class="page-progress"><span id="pageNow">01</span><i></i><span>15</span></div>
+          <button id="nextButton" class="hud-round nav-arrow" type="button" aria-label="下一页" title="下一页">›</button>
+        </div>
+      </nav>
+
+      <!-- 放大弹窗 -->
+      <div id="zoomModal" class="modal-layer" aria-hidden="true">
+        <div class="modal-card zoom-card" role="dialog" aria-modal="true" aria-label="放大查看纹样">
+          <button class="modal-close" type="button" data-close-modal="zoomModal" aria-label="关闭">×</button>
+          <div id="zoomSurface" class="zoom-surface">
+            <img id="zoomImage" src="" alt="放大后的纹样" draggable="false">
+          </div>
+        </div>
+      </div>
+
+      <!-- 例句弹窗 -->
+      <div id="examplesModal" class="modal-layer" aria-hidden="true">
+        <div class="modal-card examples-card" role="dialog" aria-modal="true" aria-label="纹样设计例句">
+          <button class="modal-close" type="button" data-close-modal="examplesModal" aria-label="关闭">×</button>
+          <header><h2 class="title">看例句</h2><p>Esempi per il tuo design</p></header>
+          <div id="exampleContent" class="example-content"></div>
+          <div class="example-controls">
+            <button type="button" class="outline-button small" id="examplePrev">← 上一句</button>
+            <span id="exampleCounter">1 / 5</span>
+            <button type="button" class="outline-button small" id="exampleNext">下一句 →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 知识卡片弹窗 -->
+      <div id="knowledgeModal" class="modal-layer" aria-hidden="true">
+        <div class="modal-card knowledge-modal-card" role="dialog" aria-modal="true" aria-label="知识卡片">
+          <button class="modal-close" type="button" data-close-modal="knowledgeModal" aria-label="关闭">×</button>
+          <div id="knowledgeModalContent" class="knowledge-panel modal-knowledge-panel"></div>
+        </div>
+      </div>
+
+      <!-- 抽卡答案 -->
+      <div id="cardAnswerModal" class="modal-layer" aria-hidden="true">
+        <div class="modal-card answer-card" role="dialog" aria-modal="true" aria-label="纹样卡答案">
+          <button class="modal-close" type="button" data-close-modal="cardAnswerModal" aria-label="关闭">×</button>
+          <div id="cardAnswerContent" class="card-answer-content"></div>
+        </div>
+      </div>
+
+      <!-- 全部作品 -->
+      <div id="worksModal" class="modal-layer" aria-hidden="true">
+        <div class="modal-card works-card" role="dialog" aria-modal="true" aria-label="全部学生作品">
+          <button class="modal-close" type="button" data-close-modal="worksModal" aria-label="关闭">×</button>
+          <header><h2 class="title">今日作品墙</h2><p>La nostra mostra</p></header>
+          <div id="allWorksGrid" class="all-works-grid"></div>
+          <footer><button type="button" class="danger-link" id="clearWorksButton">清空作品墙</button></footer>
+        </div>
+      </div>
+
+      <!-- 手机上传 -->
+      <div id="phoneModal" class="modal-layer" aria-hidden="true">
+        <div class="modal-card phone-card" role="dialog" aria-modal="true" aria-label="手机上传">
+          <button class="modal-close" type="button" data-close-modal="phoneModal" aria-label="关闭">×</button>
+          <header><h2 class="title">手机拍照上传</h2><p>Scatta e carica dal telefono</p></header>
+          <div id="phoneContent" class="phone-content"></div>
+        </div>
+      </div>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
